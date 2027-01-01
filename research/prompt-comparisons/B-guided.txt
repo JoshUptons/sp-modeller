@@ -1,0 +1,7 @@
+Return only a self-contained Sculta-Pipe script for Sculta CLI 0.4.7. Use metres, a 0.001 m modelling tolerance and three separately editable solids named BASE_001, MASS_001 and ROOF_001. Use grey, sage and blue respectively. Include no details, openings or landscaping. End the solid mass at the underside of the roof. Use the front-left finished-floor corner as the origin, X right, Y rear and Z up.
+
+Make a garden shed three metres wide and five metres deep on a flush pad that extends 150 mm down from floor level. Run a circular barrel roof from front to back. Its outside radius is 1.875 m. It reaches 2.100 m above the floor at both side walls and 2.850 m at the centre. Give the roof a concentric 12 mm shell. Continue the curve 150 mm horizontally past each side and project the roof 150 mm beyond both ends.
+
+Cut both eaves radially. End both roof arcs at the same angle from vertical, set by the outer 1.650 m half-width. Use identical vertices on the shared mass and roof underside. Keep every concatenated list within 512 entries.
+
+Sculta 0.4.7 guidance: avoid list indexing and slicing. Generate both directions directly with comprehensions over range(n) and scalar arithmetic. Apply minus to numbers only. Use numeric degrees for rot, without a deg suffix. Trace each extrusion boundary continuously without crossing edges. Traverse the two roof arcs in opposite directions and do not repeat the closing vertex.

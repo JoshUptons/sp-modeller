@@ -1,0 +1,16 @@
+units("m")
+# XZ profiles, sampled to within 0.001 m
+_outer = 1.875
+_inner = _outer - 0.012
+_cz = 2.850 - _outer
+_tip = 1.650 * _inner / _outer
+_span = [(1.500 + (80-i)*1.500/80, _cz + sqrt(_inner*_inner - ((80-i)*1.500/80)*((80-i)*1.500/80))) for i in range(161)]
+_left = [(1.500 - _tip + i*(_tip-1.500)/16, _cz + sqrt(_inner*_inner - (_tip-i*(_tip-1.500)/16)*(_tip-i*(_tip-1.500)/16))) for i in range(16)]
+_middle = [(1.500 + (i-80)*1.500/80, _cz + sqrt(_inner*_inner - ((i-80)*1.500/80)*((i-80)*1.500/80))) for i in range(161)]
+_right = [(3.000 + (i+1)*(_tip-1.500)/16, _cz + sqrt(_inner*_inner - (1.500+(i+1)*(_tip-1.500)/16)*(1.500+(i+1)*(_tip-1.500)/16))) for i in range(16)]
+_top = [(1.500 + (100-i)*1.650/100, _cz + sqrt(_outer*_outer - ((100-i)*1.650/100)*((100-i)*1.650/100))) for i in range(201)]
+_massProfile = [(0,0),(3,0)] + _span
+_roofProfile = _left + _middle + _right + _top
+BASE_001 = box(3,5,0.150) | align(x,min,0) | align(y,min,0) | align(z,max,0) | color(0.56,0.56,0.56)
+MASS_001 = extrude2d(_massProfile,0,5) | rot(90,0,0) | move(0,5,0) | color(0.57,0.69,0.52)
+ROOF_001 = extrude2d(_roofProfile,0,5.300) | rot(90,0,0) | move(0,5.150,0) | color(0.22,0.44,0.75)

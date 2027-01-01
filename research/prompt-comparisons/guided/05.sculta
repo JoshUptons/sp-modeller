@@ -1,0 +1,24 @@
+# Metres. Arc chord error below 0.001 m.
+outer_r = 1.875
+inner_r = outer_r - 0.012
+centre_z = 2.850 - outer_r
+inner_end = 1.650 * inner_r / outer_r
+outer_wall = 1.500 * outer_r / inner_r
+def profile(d,r) = (1.500 + d, centre_z + sqrt(r*r - d*d))
+
+# Shared underside with exact wall intersections.
+forward = [profile(-1.500 + 3.000*i/160,inner_r) for i in range(161)]
+reverse = [profile(-1.500 + 3.000*(160-i)/160,inner_r) for i in range(161)]
+left_tail = [profile((0-inner_end) + (inner_end-1.500)*i/12,inner_r) for i in range(12)]
+right_tail = [profile(1.500 + (inner_end-1.500)*(i+1)/12,inner_r) for i in range(12)]
+underside = left_tail + forward + right_tail
+
+# Scale the offsets to maintain radial correspondence.
+right_top = [profile(1.650 - (1.650-outer_wall)*i/12,outer_r) for i in range(12)]
+middle_top = [profile((1.500 - 3.000*i/160)*outer_r/inner_r,outer_r) for i in range(161)]
+left_top = [profile(0-outer_wall - (1.650-outer_wall)*(i+1)/12,outer_r) for i in range(12)]
+top_arc = right_top + middle_top + left_top
+
+BASE_001 = box(3.000,5.000,0.150,at=(1.500,2.500,-0.075)) | color(0.56,0.56,0.56)
+MASS_001 = extrude2d([(0,0),(3.000,0)] + reverse,-5.000,0) | rot(90,0,0) | color(0.61,0.72,0.55)
+ROOF_001 = extrude2d(underside + top_arc,-5.150,0.150) | rot(90,0,0) | color(0.22,0.45,0.78)

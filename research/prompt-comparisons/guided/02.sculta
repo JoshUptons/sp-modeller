@@ -1,0 +1,21 @@
+# Metres. Linear chord tolerance 0.001 m.
+outer_r = 1.875
+inner_r = outer_r - 0.012
+centre_z = 2.850 - outer_r
+inner_eave = 1.650 * inner_r / outer_r
+wing = inner_eave - 1.500
+def underside(u) = (1.500 + u, centre_z + sqrt(inner_r * inner_r - u * u))
+def outside(u) = (1.500 + u, centre_z + sqrt(outer_r * outer_r - u * u))
+
+BASE_001 = box(3.000,5.000,0.150) | align(x,min,0) | align(y,min,0) | align(z,max,0) | color(0.58,0.58,0.58)
+
+_top = [underside(0.025 * (60 - i)) for i in range(121)]
+_mass = [(0,0),(3,0)] + _top
+MASS_001 = extrude2d(_mass,-5.000,0) | rot(90,0,0) | color(0.60,0.71,0.55)
+
+_left = [underside(-1.500 - wing * (8 - i) / 8) for i in range(8)]
+_middle = [underside(0.025 * (i - 60)) for i in range(121)]
+_right = [underside(1.500 + wing * (i + 1) / 8) for i in range(8)]
+_outer = [outside(0.025 * (66 - i)) for i in range(133)]
+_roof = _left + _middle + _right + _outer
+ROOF_001 = extrude2d(_roof,-5.150,0.150) | rot(90,0,0) | color(0.24,0.48,0.76)

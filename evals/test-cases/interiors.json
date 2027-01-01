@@ -1,0 +1,9 @@
+{
+  "run-a": ["run-fit","--sample",0,3600,"--sample",8,3596,"--sample",4,3592,"--widths",18,600,900,600,750,600,18,"--ends",50,50],
+  "run-b": ["run-fit","--sample",0,3600,"--sample",8,3596,"--sample",4,3592,"--widths",18,600,900,600,700,600,18,"--ends",50,50],
+  "aisle-a": ["fit","--span",3300,"--occupied",650,900,900,"--target",900],
+  "aisle-b": ["fit","--span",3300,"--occupied",650,800,900,"--target",900],
+  "drawer-b": ["fit","--span",3300,"--occupied",650,800,900,500,"--target",900],
+  "exact": ["run-fit","--sample",-10,690,"--widths",600,"--ends",50,50],
+  "overlap": ["fit","--span",900,"--occupied",601,300,"--target",0]
+}

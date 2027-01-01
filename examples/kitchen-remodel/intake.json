@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "route": "Remodel",
+  "outputs": [
+    "Kitchen layout",
+    "Custom cabinetry"
+  ],
+  "answers": {
+    "project": {
+      "value": "Synthetic kitchen remodel, all lengths in mm",
+      "status": "Proposed",
+      "source": "Synthetic example only"
+    },
+    "decision": {
+      "value": "Keep a 900 passage past a drawer extended 500 beyond the closed face.",
+      "status": "Proposed",
+      "source": "Synthetic example only"
+    },
+    "planControl": {
+      "value": "3600 × 3300 finished plan, origin lower left, X along cabinet wall, Y toward island.",
+      "status": "Proposed",
+      "source": "Synthetic example only"
+    },
+    "phases": {
+      "value": "Retain left entry Y 1250 to 2150. Add run and island on option copies.",
+      "status": "Proposed",
+      "source": "Synthetic example only"
+    },
+    "runs": {
+      "value": "Left/right X offsets low 0/3600, middle 8/3596, high 4/3592.",
+      "status": "Proposed",
+      "source": "Synthetic example only"
+    },
+    "modules": {
+      "value": "A widths 18,600,900,600,750,600,18. B changes only 750 to 700 in the run. Depth 650 including projections.",
+      "status": "Proposed",
+      "source": "Synthetic example only"
+    },
+    "allowances": {
+      "value": "Minimum 50 at each end of run.",
+      "status": "Proposed",
+      "source": "Synthetic example only"
+    },
+    "aisles": {
+      "value": "Island 1600 wide centred on X 1800. Depth A 900 or B 800. Keep 900 behind it. Test closed and open.",
+      "status": "Proposed",
+      "source": "Synthetic example only"
+    }
+  }
+}

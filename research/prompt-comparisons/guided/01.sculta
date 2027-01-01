@@ -1,0 +1,15 @@
+# Metres. Chord tolerance 0.001 m.
+ro = 1.875
+ri = ro - 0.012
+zc = 2.850 - ro
+xe = 1.650 * ri / ro
+def inner(u) = (1.500 + u, zc + sqrt(ri * ri - u * u))
+def outer(u) = (1.500 + u, zc + sqrt(ro * ro - u * u))
+shared = [inner(1.500 - 3.000 * i / 160) for i in range(161)]
+left = [inner(-1 * xe + (xe - 1.500) * i / 16) for i in range(16)]
+middle = [inner(1.500 - 3.000 * (160 - i) / 160) for i in range(161)]
+right = [inner(1.500 + (xe - 1.500) * (i + 1) / 16) for i in range(16)]
+toparc = [outer(1.650 - 3.300 * i / 192) for i in range(193)]
+BASE_001 = box(3.000,5.000,0.150,at=(1.500,2.500,-0.075)) | color(0.55,0.55,0.55)
+MASS_001 = extrude2d([(0,0),(3.000,0)] + shared,-5.000,0) | rot(90,0,0) | color(0.60,0.72,0.55)
+ROOF_001 = extrude2d(left + middle + right + toparc,-5.150,0.150) | rot(90,0,0) | color(0.22,0.45,0.76)

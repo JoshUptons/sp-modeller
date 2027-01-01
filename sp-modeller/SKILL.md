@@ -1,6 +1,6 @@
 ---
 name: sp-modeller
-description: Guide a building designer through a new or revised Sculta project. Use for project intake, interpreting mixed building sources, checking space and clearance requirements, gathering architectural parameters, planning an as-built or remodel, or preparing a staged parametric modelling brief. Handles a guided interview or a single offline form with recommendations.
+description: Guide a building designer through a new or revised Sculta project. Use for project intake, interpreting mixed building sources, checking space and clearance requirements, gathering architectural parameters, planning changes within existing floor plans, kitchen layouts, custom cabinetry and installation fit, or preparing a staged parametric modelling brief. Handles a guided interview or a single offline form with recommendations.
 ---
 
 # SP Modeller
@@ -25,6 +25,11 @@ Use [the question guide](references/questions.md) for relevant branches. Ask onl
 - When the designer explicitly delegates assumptions for an experiment, label each one Proposed and use it only in the named test option. Preserve the confirmed baseline. Permission to continue through stages does not supply missing dimensions or approve those assumptions.
 - Capture the independent inputs, what must stay fixed, dependent geometry and allowable edits. Ask what should move when a dimension changes. Avoid overconstraining a shape. Validate relationships with [the handoff checks](references/handoff.md).
 - An intake-only request stops at the brief. When modelling is requested, use the local gate policy. Review massing, architecture, detail and documentation separately, obtain approval before advancing and preserve versions. Honour explicit group approvals only within their scope. A previous project's waiver never carries forward.
+
+## Choose the relevant checks
+
+- For existing interiors, kitchens or fitted cabinets, use [the interior workflow](references/interiors.md) before asking about the building envelope. Start at the affected room and skip unrelated site, roof and framing questions. The form combines a project route with optional **Interior floor plan**, **Kitchen layout** and **Custom cabinetry** outputs.
+- When planning model versions and comparisons, use [modelling methodology](references/modelling-methodology.md). Use [geometry rules](references/geometry-rules.md) for offsets, spans and contact checks. Consult [known limitations](references/known-limitations.md) before claiming a result.
 
 ## Produce the handoff
 

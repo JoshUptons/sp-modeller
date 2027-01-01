@@ -1,0 +1,9 @@
+{
+  "run-a": {"common_span_mm":3584,"margin_mm":-2,"meets_minimum":false,"start_range_mm":null},
+  "run-b": {"common_span_mm":3584,"margin_mm":48,"meets_minimum":true,"start_range_mm":[58,106]},
+  "aisle-a": {"gap_mm":850,"margin_mm":-50,"meets_minimum":false},
+  "aisle-b": {"gap_mm":950,"margin_mm":50,"meets_minimum":true},
+  "drawer-b": {"gap_mm":450,"margin_mm":-450,"meets_minimum":false},
+  "exact": {"margin_mm":0,"meets_minimum":true,"start_range_mm":[40,40]},
+  "overlap": {"gap_mm":-1,"meets_minimum":false}
+}

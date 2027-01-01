@@ -19,7 +19,7 @@
 <script id="schema" type="application/json">
 {
 "routes":["Undecided","New build","As-built","Remodel","Design options"],
-"outputs":["Massing","Architecture","Construction detail","Visualisation","Drawings","Quantities","BC / Canadian costing"],
+"outputs":["Massing","Architecture","Construction detail","Visualisation","Drawings","Quantities","BC / Canadian costing","Kitchen layout","Custom cabinetry","Interior floor plan"],
 "statuses":["Open","Proposed","Confirmed","Conflict","Deferred","Not applicable"],
 "sections":[
 ["Project",[
@@ -33,18 +33,35 @@
 ["existing","What is verified on site?","Name control points, measurement uncertainty, concealed areas and access limits. Keep an untouched as-built version.","existing"],
 ["phases","What stays, comes out or changes in each option?","Use a separate line for each element and option. Distinguish proposed work from existing conditions.","options"]
 ]],
+["Existing plan",[
+["planControl","Which room and reference points identify the existing layout?","Mark the plan revision, units, level and one measured length. Tie opening edges and fixed obstructions to a shared corner and finished floor.","existing"],
+["survey","Where does the room differ from the plan?","Compare diagonals, wall offsets, floor high points and ceiling lows. Keep both readings and flag inaccessible areas.","existing"],
+["services","Which fixtures and services must remain accessible?","Mark actual locations, heights and projections of plumbing, power, vents, shutoffs and access panels. Distinguish observed from proposed moves.","existing"]
+]],
+["Kitchen",[
+["stations","Which tasks and routes must work together?","Mark cleaning, preparation, cooking, storage, seating and through traffic. Name fixed stations and what may move.","kitchen"],
+["appliances","Which appliances and connection points control the layout?","Give model IDs, current installation sheets, opening ranges, projections, service locations and required access. Mark unknowns.","kitchen"],
+["aisles","Which operating states must leave a clear route?","Measure at the tightest opposing projections. Record the target and source for each closed, open or simultaneous state separately.","kitchen"]
+]],
+["Cabinetry",[
+["runs","Where does each cabinet run start and stop?","Name the wall, start datum, direction and finished faces. Give left and right offsets at several heights and depths from the same datum.","cabinet"],
+["modules","What is the ordered list of units and openings?","Use one line per ID. Include type, width, height, depth, datum, handedness and fixed or adjustable status. Separate appliance voids and end panels.","cabinet"],
+["allowances","Where may the run absorb a difference?","List each filler or scribe range, end clearance, reveal and corner keep-out. Mark which pieces are already included in module sizes.","cabinet"],
+["vertical","Which heights and projections control installation?","Tie floor variation, plinths, boxes, worktops, uppers, trim and ceiling to one level. Include overhangs, pulls, drawer travel and hinge swing.","cabinet"],
+["access","Can the units reach their final position?","Check delivery path, turns, lift or tilt space, service access and installation order. Identify backing and fixings that still need verification.","cabinet"]
+]],
 ["Geometry",[
 ["datum","Where is the reference point and which way is front?","Use a survey point if supplied. Otherwise consider a named outside corner at finished floor, X right, Y rear and Z up."],
-["footprint","What controls the footprint?","Include width, depth and units. Specify outside finish, framing, centreline or interior clearance. For irregular shapes give ordered corners or a dimensioned plan."],
+["footprint","What controls the building or room outline?","Include width, depth and units. Specify outside finish, framing, centreline or interior clearance. For irregular shapes give ordered corners or a dimensioned plan."],
 ["fit","What must fit and remain usable at the same time?","For each critical gap, give the two measuring faces, occupied sizes including projections, offsets, wall allowances on each side and the required or preferred gap. Include units and ranges. Mark unknowns."],
 ["movement","Which movements need a separate check?","If relevant, describe the route, door swing, raised or extended equipment and height constraints. Distinguish parked or closed dimensions from operating space. Defer unmeasured travel."],
 ["levels","Which levels and heights are fixed?","Give floor elevations, floor-to-floor or clear heights, grade and wall or eave heights. Distinguish the measuring faces."],
-["roof","What roof shape and dimensions are fixed?","Record roof direction, eave datum, rise or pitch, projections and edge cuts. For a barrel, say whether rise or radius stays fixed."],
-["site","What supports and surrounds the building?","Identify confirmed slab or foundation limits, thickness, grade, slope, drainage boundaries and outlet. Separate unknown connections."]
+["roof","What roof shape and dimensions are fixed?","Record roof direction, eave datum, rise or pitch, projections and edge cuts. For a barrel, say whether rise or radius stays fixed.","envelope"],
+["site","What supports and surrounds the building?","Identify confirmed slab or foundation limits, thickness, grade, slope, drainage boundaries and outlet. Separate unknown connections.","envelope"]
 ]],
 ["Architecture",[
 ["rooms","Which spaces and clearances must fit?","List each level, room, partition, circulation route, stairs, voids and equipment clearances as relevant.","architecture"],
-["layers","How are the floor, wall and roof built up?","Give one assembly per line from outside to inside with material, thickness, extent and fixed face. Distinguish texture from real thickness.","architecture"],
+["layers","Which floor, wall or ceiling layers affect the scope?","Include the roof if relevant. Give one assembly per line from outside to inside with material, thickness, extent and fixed face. Distinguish texture from real thickness.","architecture"],
 ["openings","Where do doors, windows and penetrations go?","One line per opening. Include ID, host, clear or rough size, sill, reference offset, swing or travel and any overlap. State explicitly if there are none.","architecture"],
 ["framing","Which members and connections are confirmed?","Give member sections, direction, spacing rule, anchors, end bays, openings, clear spans and known supports. Flag unverified joints.","detail"],
 ["finish","What should the review show?","Identify confirmed finishes, colour references, viewpoints, lighting and context. Use element colours for geometry review first.","visual"]
@@ -74,8 +91,8 @@ const seed=JSON.parse($('initial').textContent);
 let draft=parse(Object.keys(seed).length?seed:{version:1,route:spec.routes[0],outputs:[],answers:{}});
 function item(id){return draft.answers[id]??={value:'',status:'Open',source:''}}
 function mode(tag){
- const [mass,arch,detail,visual,drawings,quantity,cost]=spec.outputs.map(x=>draft.outputs.includes(x));
- return !tag||({existing:['As-built','Remodel'].includes(draft.route),options:['Remodel','Design options'].includes(draft.route),architecture:arch||detail||visual||drawings||quantity||cost,detail:detail||quantity||cost,visual,drawings,quantity:quantity||cost,cost})[tag]
+ const [mass,arch,detail,visual,drawings,quantity,cost,kitchen,cabinet,interior]=spec.outputs.map(x=>draft.outputs.includes(x));
+ return !tag||({kitchen,cabinet,envelope:(!kitchen&&!cabinet&&!interior)||mass,existing:['As-built','Remodel'].includes(draft.route),options:['Remodel','Design options'].includes(draft.route),architecture:arch||detail||visual||drawings||quantity||cost||kitchen||cabinet||interior,detail:detail||quantity||cost,visual,drawings,quantity:quantity||cost,cost})[tag]
 }
 function active(f){return mode(f[3])}
 function state(r){

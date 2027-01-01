@@ -1,0 +1,17 @@
+units("m")
+_tol = 0.001
+_r = 1.875
+_ri = _r - 0.012
+_zc = 2.850 - _r
+_over = 0.150
+def crown(x,r) = _zc + sqrt(r*r - (x-1.5)*(x-1.5))
+# Horizontal samples at 10 mm intervals, including both wall lines.
+_step = 10 * _tol
+_body = [(i*_step,crown(i*_step,_ri)) for i in range(301)]
+_left = [(i*_step-_over,crown(i*_step-_over,_ri)) for i in range(15)]
+_right = [(3+(i+1)*_step,crown(3+(i+1)*_step,_ri)) for i in range(15)]
+_outside = [(3.15-i*_step,crown(3.15-i*_step,_r)) for i in range(331)]
+_profile = [(0,0),(3,0)] + [((300-i)*_step,crown((300-i)*_step,_ri)) for i in range(301)]
+BASE_001 = box(3,5,0.150,at=(1.5,2.5,-0.075)) | color(0.55,0.55,0.55)
+MASS_001 = extrude2d(_profile,-5,0) | rot(90,0,0) | color(0.58,0.70,0.52)
+ROOF_001 = extrude2d(_left+_body+_right+_outside,-5.15,0.15) | rot(90,0,0) | color(0.23,0.45,0.75)

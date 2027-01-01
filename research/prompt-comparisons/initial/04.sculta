@@ -1,0 +1,19 @@
+units("m")
+_tol = 0.001
+_ro = 1.875
+_ri = _ro - 0.012
+_zc = 2.850 - _ro
+_edge = asin(1.650 / _ro)
+_wall = asin(1.500 / _ri)
+# Shared soffit vertices at both walls and across the entire mass.
+# Angular steps below 0.02 radians keep chord error below 0.001 m.
+_left = [-_edge + (_edge - _wall) * i / 16 for i in range(16)]
+_span = [-_wall + 2 * _wall * i / 128 for i in range(129)]
+_right = [_edge - (_edge - _wall) * i / 16 for i in range(16)]
+_angles = _left + _span + [-a for a in _left]
+def arcpoint(r,a) = (1.500 + r * sin(a), _zc + r * cos(a))
+_mass = [(0,0),(3,0)] + [arcpoint(_ri,-a) for a in _span]
+_roof = [arcpoint(_ri,a) for a in _angles] + [arcpoint(_ro,-a) for a in _angles]
+BASE_001 = box(3,5,0.150,at=(1.500,2.500,-0.075)) | mat("grey",color=(0.52,0.52,0.52))
+MASS_001 = extrude2d(_mass,-5,0) | rot(90,0,0) | mat("sage",color=(0.56,0.69,0.51))
+ROOF_001 = extrude2d(_roof,-5.150,0.150) | rot(90,0,0) | mat("blue",color=(0.20,0.42,0.76))

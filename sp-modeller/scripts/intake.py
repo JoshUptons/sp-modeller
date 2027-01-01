@@ -28,8 +28,9 @@ def read(path):
 def review(d):
     existing = d['route'] in ('Remodel','As-built')
     options = d['route'] in ('Remodel','Design options')
-    _, arch, detail, visual, drawings, quantity, cost = [o in d['outputs'] for o in SCHEMA['outputs']]
-    active = dict(existing=existing, options=options, architecture=any((arch,detail,visual,drawings,quantity,cost)),
+    mass, arch, detail, visual, drawings, quantity, cost, kitchen, cabinet, interior = [o in d['outputs'] for o in SCHEMA['outputs']]
+    active = dict(kitchen=kitchen, cabinet=cabinet, envelope=mass or not (kitchen or cabinet or interior),
+                  existing=existing, options=options, architecture=any((arch,detail,visual,drawings,quantity,cost,kitchen,cabinet,interior)),
                   detail=detail or quantity or cost, visual=visual, drawings=drawings, quantity=quantity or cost, cost=cost)
     groups = {}
     for key, field in FIELDS.items():
@@ -54,6 +55,19 @@ def fit(span, occupied, target):
                 meets_minimum=margin >= 0)
 
 
+def run_fit(samples, widths, ends):
+    """Common horizontal interval of a straight, unanchored run in mm."""
+    if any(left >= right for left, right in samples) or min(widths) <= 0 or min(ends) < 0:
+        raise ValueError('Check ordered offsets, positive module widths and nonnegative end minima.')
+    left = max(x for x, _ in samples)
+    right = min(y for _, y in samples)
+    start = left + ends[0]
+    latest = right - ends[1] - sum(widths)
+    return dict(common_span_mm=right-left, fixed_width_mm=sum(widths),
+                margin_mm=latest-start, meets_minimum=start <= latest,
+                start_range_mm=[start, latest] if start <= latest else None)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     modes = p.add_subparsers(dest='mode', required=True)
@@ -67,8 +81,17 @@ def main():
     check.add_argument('--span', type=int, required=True)
     check.add_argument('--occupied', type=int, nargs='+', required=True)
     check.add_argument('--target', type=int, required=True)
+    run = modes.add_parser('run-fit', help='Straight cabinet run in whole mm from one datum.')
+    run.add_argument('--sample', action='append', nargs=2, type=int, required=True, metavar=('LEFT','RIGHT'))
+    run.add_argument('--widths', nargs='+', type=int, required=True)
+    run.add_argument('--ends', nargs=2, type=int, required=True, metavar=('LEFT_MIN','RIGHT_MIN'))
     args = p.parse_args()
-    if args.mode == 'fit':
+    if args.mode == 'run-fit':
+        try:
+            result = run_fit(args.sample, args.widths, args.ends)
+        except ValueError as exc:
+            p.error(str(exc))
+    elif args.mode == 'fit':
         if args.span <= 0 or min(args.occupied + [args.target]) < 0:
             p.error('Use a positive span and nonnegative occupied lengths and target in mm.')
         result = fit(args.span, args.occupied, args.target)

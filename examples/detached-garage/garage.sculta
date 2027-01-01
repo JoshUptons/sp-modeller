@@ -1,0 +1,74 @@
+units("m")
+# Detached garage | Stage 2 | experimental dimensions
+buildingWidth = 8.000
+buildingDepth = 9.000
+wallAllowance = 0.170
+wallLine = 3.000
+pitch = 0.500
+projection = 0.450
+workDepth = 2.500
+parkingOffset = 2.100
+frontGap = 0.500
+carWidth = 2.000
+carLength = 4.800
+carHeight = 1.600
+suvWidth = 2.200
+suvLength = 5.100
+suvHeight = 1.900
+benchLeft = 0.700
+benchWidth = 4.800
+benchDepth = 0.750
+storageWidth = 0.600
+# Fixed baseline storage run from Y 6.600 to 8.830. Translate with the back wall.
+storageLength = 2.230
+# Diagram layers below floor datum. No slab, rack or furniture heights implied.
+marker = 0.001
+W = buildingWidth
+D = buildingDepth
+A = wallAllowance
+X = W - A
+Y = D - A
+workStart = Y - workDepth
+suvCentre = W - parkingOffset
+bumper = A + frontGap
+ridge = wallLine + W/2*pitch
+tip = wallLine - projection*pitch
+bayWidth = 3.000
+bayHeight = 2.400
+entryRear = 2.000
+entryWidth = 0.900
+entryHeight = 2.100
+winLeft = 2.000
+winRight = 5.000
+winWidth = 1.500
+winHeight = 0.900
+sill = 1.200
+L = parkingOffset-bayWidth/2
+R = suvCentre-bayWidth/2
+E = D-entryRear-entryWidth/2
+U = winLeft-winWidth/2
+V = winRight-winWidth/2
+T = sill+winHeight
+H = wallLine-marker
+K = ridge-marker
+front = [(0,0),(L,0),(L,bayHeight),(L+bayWidth,bayHeight),(L+bayWidth,0),(R,0),(R,bayHeight),(R+bayWidth,bayHeight),(R+bayWidth,0),(W,0),(W,H),(W/2,K),(0,H)]
+rear = [(0,0),(W,0),(W,H),(W/2,K),(0,H)]
+w1 = [(U,sill),(U,T),(U+winWidth,T),(U+winWidth,sill)]
+w2 = [(V,sill),(V,T),(V+winWidth,T),(V+winWidth,sill)]
+WALL_001 = extrude2d(front,0,A) | rot(90,0,0) | move(0,A,0) | color(0.51,0.70,0.57) | group("Walls/Ground front two overhead openings")
+WALL_002 = extrude2d(rear,0,A,holes=[w1,w2]) | rot(90,0,0) | move(0,D,0) | color(0.51,0.70,0.57) | group("Walls/Ground rear workshop windows")
+leftSide = [(A,0),(E,0),(E,entryHeight),(E+entryWidth,entryHeight),(E+entryWidth,0),(Y,0),(Y,H),(A,H)]
+WALL_003 = extrude2d(leftSide,0,A) | rot(90,0,0) | rot(0,0,90) | color(0.51,0.70,0.57) | group("Walls/Ground left workshop entry")
+leftPeak = [(0,H),(A,H),(A,H+A*pitch)]
+WALL_005 = extrude2d(leftPeak,0,Y-A) | rot(90,0,0) | move(0,Y,0) | color(0.51,0.70,0.57) | group("Walls/Ground left sloping closure")
+rightSide = [(X,0),(W,0),(W,H),(X,H+A*pitch)]
+WALL_004 = extrude2d(rightSide,0,Y-A) | rot(90,0,0) | move(0,Y,0) | color(0.51,0.70,0.57) | group("Walls/Ground right")
+# 1 mm vertical diagram surface below roof control lines
+skin = [(0-projection,tip-marker),(W/2,K),(W+projection,tip-marker),(W+projection,tip),(W/2,ridge),(0-projection,tip)]
+ROOF_001 = extrude2d(skin,0,D+2*projection) | rot(90,0,0) | move(0,D+projection,0) | color(0.16,0.36,0.62) | group("Roof/Gable reference surface")
+ZONE_001 = box(X-A,workStart-A,marker) | move(W/2,(A+workStart)/2,0-marker/2) | color(0.79,0.86,0.91) | group("Ground floor/Parking zone")
+ZONE_002 = box(X-A,workDepth,marker) | move(W/2,Y-workDepth/2,0-marker/2) | color(0.42,0.74,0.61) | group("Ground floor/Rear workshop zone")
+BENCH_001 = box(benchWidth,benchDepth,marker) | move(benchLeft+benchWidth/2,Y-benchDepth/2,marker/2) | color(0.88,0.56,0.22) | group("Ground floor/Bench footprint")
+STORE_001 = box(storageWidth,storageLength,marker) | move(X-storageWidth/2,Y-storageLength/2,marker/2) | color(0.64,0.38,0.15) | group("Ground floor/Storage footprint")
+CAR_001 = box(carWidth,carLength,carHeight) | move(parkingOffset,bumper+carLength/2,carHeight/2) | color(0.19,0.43,0.65) | group("Parking/Closed car envelope")
+SUV_001 = box(suvWidth,suvLength,suvHeight) | move(suvCentre,bumper+suvLength/2,suvHeight/2) | color(0.12,0.33,0.49) | group("Parking/Closed SUV envelope")

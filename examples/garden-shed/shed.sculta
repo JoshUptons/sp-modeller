@@ -1,0 +1,21 @@
+units("m")
+w = 3.000
+d = 5.000
+h = 2.100
+rise = 0.750
+e = 0.150
+t = 0.012
+r = w*w/(8*rise)+rise/2
+zc = h+rise-r
+n = 80
+a = asin(w/(2*(r-t)))
+b = asin((w/2+e)/r)
+def pt(rad,theta) = (w/2+rad*sin(theta),zc+rad*cos(theta))
+inner = [pt(r-t,a*(1-2*i/n)) for i in range(n+1)]
+c = asin(w/(2*r))
+def angles(q) = [-b+(b-q)*i/6 for i in range(6)]+[q*(2*i/n-1) for i in range(n+1)]+[q+(b-q)*(i+1)/6 for i in range(6)]
+outer = [pt(r,-u) for u in angles(c)]
+returnarc = [pt(r-t,u) for u in angles(a)]
+BASE_001 = box(w,d,0.150) | move(w/2,d/2,-0.075) | color(0.38,0.40,0.42) | group("Base/Concrete pad")
+MASS_001 = extrude2d([(0,0),(w,0)]+inner,0,d) | rot(90,0,0) | move(0,d,0) | color(0.39,0.58,0.39) | group("Envelope/Shed mass")
+ROOF_001 = extrude2d(outer+returnarc,0,d+2*e) | rot(90,0,0) | move(0,d+e,0) | color(0.10,0.32,0.62) | smooth(35) | group("Roof/Barrel roof")

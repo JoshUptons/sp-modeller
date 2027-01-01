@@ -1,0 +1,15 @@
+# Metres, 0.001 m tolerance. Local (x,z) sections extrude towards -Y after rotation.
+_ro = 1.875
+_ri = _ro - 0.012
+_zc = 2.850 - _ro
+_edge = 1.650 * _ri / _ro
+def arcZ(x,r) = _zc + sqrt(r*r - (x-1.500)*(x-1.500))
+_core = [3.000*i/200 for i in range(201)]
+_side = [1.500 + _edge - 3.000/2 + (1.500 - _edge)*i/10 for i in range(10)]
+_xs = [-_side[i] for i in range(10)] + _core + [3.000 + _side[9-i] for i in range(10)]
+_outer = [1.500 + (x-1.500)*_ro/_ri for x in _xs]
+_wall = [(0,0),(3,0)] + [(x,arcZ(x,_ri)) for x in [_core[200-i] for i in range(201)]]
+_shell = [(x,arcZ(x,_ri)) for x in _xs] + [(x,arcZ(x,_ro)) for x in [_outer[220-i] for i in range(221)]]
+BASE_001 = extrude2d([(0,0),(3,0),(3,5),(0,5)],-0.150,0) | mat("Grey",color=(0.55,0.55,0.55))
+MASS_001 = extrude2d(_wall,-5,0) | rot(90,0,0) | mat("Sage",color=(0.51,0.65,0.47))
+ROOF_001 = extrude2d(_shell,-5.150,0.150) | rot(90,0,0) | mat("Blue",color=(0.20,0.40,0.75))

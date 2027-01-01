@@ -1,0 +1,24 @@
+# Metres, tolerance 0.001 m
+_outer = 1.875
+_inner = _outer - 0.012
+_centre = 2.850 - _outer
+_end = 1.650 * _inner / _outer
+_step = (_end - 1.500) / 16
+def arcpoint(u,r) = (1.500 + u * r / _inner, _centre + sqrt(_inner * _inner - u * u) * r / _inner)
+
+# Shared underside from right wall to left wall
+_shared = [arcpoint(1.500 - 3.000 * i / 200, _inner) for i in range(201)]
+_mass = [(0,0),(3.000,0)] + _shared
+
+# Outer surface right to left, inner surface left to right
+_topR = [arcpoint(_end - i * _step, _outer) for i in range(16)]
+_topC = [arcpoint(1.500 - 3.000 * i / 200, _outer) for i in range(201)]
+_topL = [arcpoint(-1.500 - (i + 1) * _step, _outer) for i in range(16)]
+_underL = [arcpoint(0 - _end + i * _step, _inner) for i in range(16)]
+_underC = [arcpoint(1.500 - 3.000 * (200 - i) / 200, _inner) for i in range(201)]
+_underR = [arcpoint(1.500 + (i + 1) * _step, _inner) for i in range(16)]
+_roof = _topR + _topC + _topL + _underL + _underC + _underR
+
+BASE_001 = box(3.000,5.000,0.150,at=(1.500,2.500,-0.075)) | color(0.56,0.56,0.56)
+MASS_001 = extrude2d(_mass,-5.000,0) | rot(90,0,0) | color(0.60,0.72,0.55)
+ROOF_001 = extrude2d(_roof,-5.150,0.150) | rot(90,0,0) | color(0.25,0.46,0.76)

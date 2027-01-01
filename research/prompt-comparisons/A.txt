@@ -1,0 +1,5 @@
+Return only a self-contained Sculta-Pipe script for Sculta CLI 0.4.7. Use metres, a 0.001 m modelling tolerance and three separately editable solids named BASE_001, MASS_001 and ROOF_001. Use grey, sage and blue respectively. Include no details, openings or landscaping. End the solid mass at the underside of the roof. Use the front-left finished-floor corner as the origin, X right, Y rear and Z up.
+
+- Base and wall footprint 3.000 m wide × 5.000 m deep. Flush pad from Z = -0.150 to Z = 0.
+- Circular barrel axis parallel to Y. Finished outer radius 1.875 m. Height at both wall lines 2.100 m. Crown 2.850 m above finished floor at mid-width.
+- Concentric shell thickness 0.012 m. Continue the outer arc horizontally 0.150 m past each side wall. Project 0.150 m past both end walls.

@@ -1,0 +1,21 @@
+# Metres, profile chord tolerance 0.001 m
+outer = 1.875
+inner = outer - 0.012
+cx = 1.500
+cz = 2.850 - outer
+edge = 1.650
+lip = edge * inner / outer
+def arcpoint(r,u) = (cx + u, cz + sqrt(r*r - u*u))
+
+# Sections in X,Z. Rotation maps local extrusion toward the front.
+_top = [arcpoint(inner,1.500 - 3.000*i/160) for i in range(161)]
+_floor = [(0,0),(3.000,0)]
+_outside = [arcpoint(outer,edge - 2*edge*i/200) for i in range(201)]
+_left = [arcpoint(inner,0 - lip + (lip - cx)*i/16) for i in range(16)]
+_shared = [arcpoint(inner,1.500 - 3.000*(160 - i)/160) for i in range(161)]
+_right = [arcpoint(inner,cx + (lip - cx)*(i + 1)/16) for i in range(16)]
+_roof = _outside + _left + _shared + _right
+
+BASE_001 = box(3.000,5.000,0.150,at=(1.500,2.500,-0.075)) | color(0.54,0.54,0.54)
+MASS_001 = extrude2d(_floor + _top,-5.000,0) | rot(90,0,0) | color(0.61,0.73,0.56)
+ROOF_001 = extrude2d(_roof,-5.150,0.150) | rot(90,0,0) | color(0.22,0.45,0.76)

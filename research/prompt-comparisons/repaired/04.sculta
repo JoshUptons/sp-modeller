@@ -1,0 +1,24 @@
+units("m")
+_tol = 0.001
+_ro = 1.875
+_ri = _ro - 0.012
+_zc = 2.850 - _ro
+_edge = asin(1.650 / _ro)
+_wall = asin(1.500 / _ri)
+_outerwall = asin(1.500 / _ro)
+_inneredge = asin(1.650 / _ri)
+def arcpoint(r,a) = (1.500 + r * sin(a), _zc + r * cos(a))
+_span = [_wall - 2 * _wall * i / 64 for i in range(65)]
+_outerspan = [_outerwall - 2 * _outerwall * i / 64 for i in range(65)]
+_outerend = [_edge - (_edge - _outerwall) * i / 6 for i in range(6)]
+_innerend = [_inneredge - (_inneredge - _wall) * i / 6 for i in range(6)]
+_outside = _outerend + _outerspan + [-_outerwall - (_edge - _outerwall) * (i + 1) / 6 for i in range(6)]
+_inside = _innerend + _span + [-_wall - (_inneredge - _wall) * (i + 1) / 6 for i in range(6)]
+_mass = [(0,0),(3,0)] + [arcpoint(_ri,a) for a in _span]
+_outer = [(-0.150,0),(3.150,0)] + [arcpoint(_ro,a) for a in _outside]
+_inner = [(-0.250,-0.1),(3.250,-0.1),(3.250,0.975)] + [arcpoint(_ri,a) for a in _inside] + [(-0.250,0.975)]
+_cap = extrude2d(_outer,-5.150,0.150)
+_void = extrude2d(_inner,-5.250,0.250)
+BASE_001 = box(3,5,0.150,at=(1.500,2.500,-0.075)) | mat("grey",color=(0.52,0.52,0.52))
+MASS_001 = extrude2d(_mass,-5,0) | rot(90,0,0) | mat("sage",color=(0.56,0.69,0.51))
+ROOF_001 = _cap | cut(_void) | rot(90,0,0) | mat("blue",color=(0.20,0.42,0.76))

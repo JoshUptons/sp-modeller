@@ -1,4 +1,4 @@
 interface:
   display_name: "SP Modeller"
-  short_description: "Guide a building brief from sources to a Sculta model scope"
+  short_description: "Plan Sculta buildings, remodels, kitchens and cabinetry"
   default_prompt: "Use $sp-modeller to review my building sources and guide me through the missing inputs one question at a time."

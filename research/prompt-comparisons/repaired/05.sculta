@@ -1,0 +1,15 @@
+# Metres. Front-left finished floor at (0,0,0).
+# X right, Y rear, Z up. Common 0.010 m chord spacing in X
+# keeps arc interpolation error below 0.001 m and shares the soffit.
+_r = 1.875
+_ri = _r - 0.012
+_zc = 2.850 - _r
+def height(x,r) = _zc + sqrt(r*r - (x-1.500)*(x-1.500))
+_wall = [((300-i)/100,height((300-i)/100,_ri)) for i in range(301)]
+_inner = [(i/100,height(i/100,_ri)) for i in range(-15,316)]
+_outer = [((315-i)/100,height((315-i)/100,_r)) for i in range(331)]
+
+# Rotate the section into XZ. Extrusion runs toward the front.
+BASE_001 = extrude2d([(0,0),(3,0),(3,5),(0,5)],-0.150,0) | color(0.55,0.55,0.55)
+MASS_001 = extrude2d(_wall + [(0,0),(3,0)],0,5) | rot(90,0,0) | move(0,5,0) | color(0.61,0.72,0.54)
+ROOF_001 = extrude2d(_inner + _outer,0,5.300) | rot(90,0,0) | move(0,5.150,0) | color(0.20,0.43,0.74)
