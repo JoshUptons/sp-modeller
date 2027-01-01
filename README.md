@@ -97,3 +97,7 @@ python3 sp-modeller/scripts/intake.py blank > sample.json
 python3 sp-modeller/scripts/intake.py form sample.json sample.html
 python3 sp-modeller/scripts/intake.py review sample.json
 ```
+
+## Licence
+
+SP Modeller is available under the [MIT License](LICENSE).
