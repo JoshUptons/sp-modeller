@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sculta • Building project intake</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#193c3a;font:16px/1.5 system-ui,sans-serif}main{max-width:1030px;margin:auto;padding:32px 22px}h1{font:500 42px/1.1 Georgia;margin:10px 0}h2{font-size:22px;margin:4px 0 16px}p{margin:6px 0 13px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700}.bar,.tools,.buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between}.tools{margin:20px 0}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #b5c7c1;background:white;border-radius:7px;padding:10px;max-width:100%}button{cursor:pointer;padding:9px 14px;font-weight:550}button:hover{background:#e5efea}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cf8729;outline-offset:2px}.primary,nav button.on{color:white;background:#155750;border-color:#155750}nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}nav button{font-size:14px;padding:8px 12px}section{background:white;border:1px solid #d6dfd9;border-radius:13px;padding:24px;margin-bottom:18px}fieldset{margin:0;border:none;padding:0}legend,.strong{font-weight:650}label{display:block}small,.hint{color:#43635e;font-size:14px}.hint{margin:5px 0 10px}.choice{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 15px}.choice label{border-radius:6px;padding:7px 11px;background:#edf3ef;font-size:14px}input[type=checkbox]{accent-color:#155750}textarea{resize:vertical;min-height:74px;width:100%;display:block}.field{padding:18px 0;border-top:1px solid #dbe3de}.meta{display:grid;grid-template-columns:180px 1fr;gap:12px;margin-top:9px}.meta select,.meta input{width:100%;padding:8px}.meta label{font-size:14px}.note{padding:10px 14px;border-left:3px solid #cc832c;background:#fff5e2;font-size:14px}.summary{background:#e3efea;padding:14px 18px;border-radius:9px;margin-bottom:16px}#status{font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 system-ui}footer{font-size:14px;margin-top:20px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}@media(max-width:600px){main{padding:22px 12px}h1{font-size:33px}section{padding:15px}.meta{grid-template-columns:1fr}button{font-size:14px}}@media print{nav,.tools,.buttons,footer,#edit{display:none}#review[hidden]{display:block!important}section{border:0}body{background:white}}
+</style>
+<main>
+<div class="eyebrow">SCULTA &nbsp; / &nbsp; PROJECT INTAKE</div>
+<h1>What are we modelling?</h1>
+<p>Start with the decision the model needs to support. Use your own units and name the source of each measurement. Leave unknowns open.</p>
+<div class="tools"><button id="save" class="primary">Save answers (.json)</button><button id="load">Open saved answers</button><input hidden type="file" accept=".json" id="file"><button id="all">Show all questions</button><button id="brief">Review answers</button></div>
+<div class="summary"><div id="status" aria-live="polite"></div><small>Works offline. Save before closing. Send the JSON or the reviewed text back to your Sculta conversation with any drawings or photos.</small></div>
+<nav id="tabs" aria-label="Intake sections"></nav>
+<div id="edit"></div>
+<section id="review" hidden><h2>Review your brief</h2><p class="note">These are recorded answers. Source conflicts and geometry still need review. Only confirmed facts belong in the design. Keep authorised experiments separate.</p><div class="buttons"><button id="copy">Copy brief</button><button id="text">Save brief (.md)</button><button id="back">Continue editing</button></div><pre id="preview"></pre></section>
+<div class="bar" id="move"><button id="prev">Previous</button><button class="primary" id="next">Next section</button></div>
+<footer id="msg" role="status"></footer>
+</main>
+<script id="schema" type="application/json">
+{
+"routes":["Undecided","New build","As-built","Remodel","Design options"],
+"outputs":["Massing","Architecture","Construction detail","Visualisation","Drawings","Quantities","BC / Canadian costing"],
+"statuses":["Open","Proposed","Confirmed","Conflict","Deferred","Not applicable"],
+"sections":[
+["Project",[
+["project","What are you building or changing?","Give the project a name and identify the location and building type."],
+["decision","What should the first model help you decide?","Pick one near-term decision. Mention essential uses, occupants and constraints."],
+["scope","What should be included or left out?","Name the buildings, rooms or areas in scope. State what can wait."]
+]],
+["Evidence",[
+["sources","What evidence is available?","List drawings, photos, site notes, scans or CAD files with dates, revisions, scale and one known length. Attach files separately in chat."],
+["conflicts","Which dimensions disagree or need checking?","Keep both values and their sources. Identify whether they refer to the same face and phase."],
+["existing","What is verified on site?","Name control points, measurement uncertainty, concealed areas and access limits. Keep an untouched as-built version.","existing"],
+["phases","What stays, comes out or changes in each option?","Use a separate line for each element and option. Distinguish proposed work from existing conditions.","options"]
+]],
+["Geometry",[
+["datum","Where is the reference point and which way is front?","Use a survey point if supplied. Otherwise consider a named outside corner at finished floor, X right, Y rear and Z up."],
+["footprint","What controls the footprint?","Include width, depth and units. Specify outside finish, framing, centreline or interior clearance. For irregular shapes give ordered corners or a dimensioned plan."],
+["fit","What must fit and remain usable at the same time?","For each critical gap, give the two measuring faces, occupied sizes including projections, offsets, wall allowances on each side and the required or preferred gap. Include units and ranges. Mark unknowns."],
+["movement","Which movements need a separate check?","If relevant, describe the route, door swing, raised or extended equipment and height constraints. Distinguish parked or closed dimensions from operating space. Defer unmeasured travel."],
+["levels","Which levels and heights are fixed?","Give floor elevations, floor-to-floor or clear heights, grade and wall or eave heights. Distinguish the measuring faces."],
+["roof","What roof shape and dimensions are fixed?","Record roof direction, eave datum, rise or pitch, projections and edge cuts. For a barrel, say whether rise or radius stays fixed."],
+["site","What supports and surrounds the building?","Identify confirmed slab or foundation limits, thickness, grade, slope, drainage boundaries and outlet. Separate unknown connections."]
+]],
+["Architecture",[
+["rooms","Which spaces and clearances must fit?","List each level, room, partition, circulation route, stairs, voids and equipment clearances as relevant.","architecture"],
+["layers","How are the floor, wall and roof built up?","Give one assembly per line from outside to inside with material, thickness, extent and fixed face. Distinguish texture from real thickness.","architecture"],
+["openings","Where do doors, windows and penetrations go?","One line per opening. Include ID, host, clear or rough size, sill, reference offset, swing or travel and any overlap. State explicitly if there are none.","architecture"],
+["framing","Which members and connections are confirmed?","Give member sections, direction, spacing rule, anchors, end bays, openings, clear spans and known supports. Flag unverified joints.","detail"],
+["finish","What should the review show?","Identify confirmed finishes, colour references, viewpoints, lighting and context. Use element colours for geometry review first.","visual"]
+]],
+["Changes",[
+["drivers","Which values should remain editable?","Name independent dimensions and alternatives. For example, changing the wall thickness can preserve the outside footprint or the interior clearance."],
+["fixed","Which relationships must hold after edits?","Identify fixed faces, centres and offsets. Say what moves after each edit and which changes to test together."],
+["review","How will you judge the result?","List critical dimensions, sections, views, option comparisons and any required file types. Give separate success criteria for geometry and use. Flag any gap that must stay above a minimum."],
+["sheets","Which drawing sheets are needed?","State the audience, scales, paper size, units, section lines and revision. Mark open construction details.","drawings"],
+["takeoff","Which quantities and stock units matter?","Separate net material, member lengths, stock sizes, waste, offcuts and exclusions. Keep design options separate.","quantity"],
+["pricing","Which market and costs should the estimate cover?","Give municipality, province, date, suppliers, currency, freight, labour and tax basis. For Canadian work, use CAD and local suppliers. Separate unknown prices.","cost"]
+]]
+]}
+</script>
+<script id="initial" type="application/json">{}</script>
+<script>
+const $=id=>document.getElementById(id),spec=JSON.parse($('schema').textContent),fields=spec.sections.flatMap(s=>s[1]);
+let page=0,showAll=false,dirty=false;
+function parse(d){
+ if(!d||d.version!==1||!spec.routes.includes(d.route)||!Array.isArray(d.outputs)||d.outputs.some(x=>!spec.outputs.includes(x))||!d.answers||typeof d.answers!=='object'||Array.isArray(d.answers))throw Error('Select a Sculta intake v1 JSON file.');
+ for(const [id,r] of Object.entries(d.answers)){
+  if(!fields.some(f=>f[0]===id)||!r||typeof r.value!=='string'||typeof r.source!=='string'||!spec.statuses.includes(r.status))throw Error('Check the saved answer for '+id);
+ }
+ return d;
+}
+const seed=JSON.parse($('initial').textContent);
+let draft=parse(Object.keys(seed).length?seed:{version:1,route:spec.routes[0],outputs:[],answers:{}});
+function item(id){return draft.answers[id]??={value:'',status:'Open',source:''}}
+function mode(tag){
+ const [mass,arch,detail,visual,drawings,quantity,cost]=spec.outputs.map(x=>draft.outputs.includes(x));
+ return !tag||({existing:['As-built','Remodel'].includes(draft.route),options:['Remodel','Design options'].includes(draft.route),architecture:arch||detail||visual||drawings||quantity||cost,detail:detail||quantity||cost,visual,drawings,quantity:quantity||cost,cost})[tag]
+}
+function active(f){return mode(f[3])}
+function state(r){
+ if(r.status==='Confirmed'&&(!r.value.trim()||!r.source.trim()))return 'Needs value and source';
+ return r.status
+}
+function normalize(){
+ const answers={};for(const [id] of fields){let r=item(id);if(r.value.trim()||r.source.trim()||r.status!=='Open')answers[id]={...r,status:state(r)==='Needs value and source'?'Open':r.status}}
+ return {version:1,route:draft.route,outputs:draft.outputs,answers}
+}
+function summary(){
+ const f=fields.filter(active),ok=f.filter(([id])=>state(item(id))==='Confirmed').length,open=f.filter(([id])=>['Conflict','Needs value and source','Open','Proposed'].includes(state(item(id)))).length;
+ const held=fields.filter(x=>!active(x)&&item(x[0]).value.trim()).length;
+ $('status').textContent=ok+' confirmed  ·  '+open+' for review  ·  '+f.length+' relevant questions'+(held?'  ·  '+held+' outside current scope':'')+(dirty?'  ·  Unsaved':'');
+ $('preview').textContent=brief();
+}
+function brief(){
+ const lines=['# Sculta project intake',draft.route+' / '+(draft.outputs.join(', ')||'Outputs undecided')];
+ for(const [title,fs] of spec.sections){
+  const included=fs.filter(f=>active(f)||item(f[0]).value.trim()||item(f[0]).status!=='Open');
+  if(!included.length)continue;
+  lines.push('','## '+title);
+  for(const f of included){
+   const r=item(f[0]);
+   lines.push('','- '+f[1]+' ['+(active(f)?'':'Outside current scope / ')+state(r)+']',r.value||'—',r.source?'Source • '+r.source:'')
+  }
+ }
+ return lines.join('\n')
+}
+function mark(){dirty=true;summary()}
+function node(tag,text,cls){
+ const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n
+}
+function select(choices,value,fn){
+ const s=node('select');choices.forEach(x=>s.add(new Option(x,x)));s.value=value;s.onchange=()=>fn(s.value);return s
+}
+function question([id,title,tip]){
+ const r=item(id),box=node('div',null,'field'),label=node('label',title,'strong'),a=node('textarea'),meta=node('div',null,'meta'),source=node('input'),status=node('label','Decision'),cite=node('label','Source or reference'),note=node('small');
+ label.htmlFor=a.id=id;a.value=r.value;source.value=r.source;source.placeholder='Your brief, site measurement, sheet ID, date…';
+ function sync(){note.textContent=state(r)==='Needs value and source'?'Add a value and a source. Otherwise this answer stays open.':r.status==='Open'&&r.value.trim()?'Choose a decision status when ready.':''}
+ const how=select(spec.statuses,r.status,x=>{r.status=x;sync();mark()});
+ a.oninput=()=>{r.value=a.value;if(r.status==='Confirmed'){how.value=r.status='Open'}sync();mark()};
+ source.oninput=()=>{r.source=source.value;sync();mark()};
+ cite.append(source);status.append(how);meta.append(status,cite);box.append(label,node('p',tip,'hint'),a,meta,note);sync();return box
+}
+function render(){
+ $('review').hidden=true;$('move').hidden=false;$('edit').hidden=false;
+ $('tabs').replaceChildren();$('edit').replaceChildren();
+ $('all').textContent=showAll?'One section at a time':'Show all questions';
+ const pages=spec.sections.map((s,i)=>i).filter(i=>spec.sections[i][1].some(active));
+ if(!pages.includes(page))page=0;
+ pages.forEach(i=>{
+   const [title,fs]=spec.sections[i],b=node('button',title,!showAll&&i===page?'on':'');
+   b.onclick=()=>{page=i;showAll=false;render()};$('tabs').append(b);
+   if(!showAll&&i!==page)return;
+   const box=node('section');box.append(node('h2',title));
+   if(i===0){
+    const route=node('label','Project type  ','strong');
+    route.append(select(spec.routes,draft.route,x=>{draft.route=x;dirty=true;render()}));box.append(route);
+    const field=node('fieldset'),group=node('div',null,'choice');field.append(node('legend','What do you need from the model?'));
+    for(const output of spec.outputs){
+      const l=node('label'),c=node('input');c.type='checkbox';c.checked=draft.outputs.includes(output);
+      c.onchange=()=>{draft.outputs=c.checked?[...draft.outputs,output]:draft.outputs.filter(o=>o!==output);dirty=true;render()};
+      l.append(c,' '+output);group.append(l)
+    }
+    field.append(group);box.append(field,node('p','Recommendation: start with the decision you need to make. Select later outputs to include their questions now.','hint'))
+   }
+   fs.filter(active).forEach(f=>box.append(question(f)));$('edit').append(box)
+ });
+ const pos=pages.indexOf(page);
+ $('prev').disabled=showAll||pos===0;
+ $('prev').onclick=()=>{page=pages[pos-1];render();window.scrollTo(0,0)};
+ const last=showAll||pos===pages.length-1;
+ $('next').textContent=last?'Review answers':'Next section';
+ $('next').onclick=()=>{if(last)return review();page=pages[pos+1];render();window.scrollTo(0,0)};
+ summary()
+}
+function review(){$('review').hidden=false;$('move').hidden=true;$('edit').hidden=true;summary();window.scrollTo(0,0)}
+function save(text,ext){
+ const a=node('a');a.download='sculta-intake.'+ext;a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+$('all').onclick=()=>{showAll=!showAll;render()};$('brief').onclick=review;$('back').onclick=render;
+$('save').onclick=()=>{save(JSON.stringify(normalize(),null,2),'json');dirty=false;summary();$('msg').textContent='JSON download requested. Keep the file to resume later.'};
+$('load').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const next=parse(JSON.parse(await f.text()));if(dirty&&!confirm('Replace unsaved answers with this file?'))return;draft=next;dirty=false;page=0;render();$('msg').textContent='Opened saved answers.'}
+ catch(err){alert(err.message)}
+};
+$('text').onclick=()=>save(brief(),'md');
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(brief());$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy brief',1500)}catch{save(brief(),'md')}};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+render();
+</script></html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sculta Project Intake"
+  short_description: "Guide a building brief from sources to a Sculta model scope"
+  default_prompt: "Use $sculta-project-intake to review my building sources and guide me through the missing inputs one question at a time."
