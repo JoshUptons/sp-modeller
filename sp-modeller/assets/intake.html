@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sculta • Building project intake</title>
+<title>SP Modeller • Building project intake</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#193c3a;font:16px/1.5 system-ui,sans-serif}main{max-width:1030px;margin:auto;padding:32px 22px}h1{font:500 42px/1.1 Georgia;margin:10px 0}h2{font-size:22px;margin:4px 0 16px}p{margin:6px 0 13px}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700}.bar,.tools,.buttons{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar{justify-content:space-between}.tools{margin:20px 0}button,input,select,textarea{font:inherit;color:inherit;border:1px solid #b5c7c1;background:white;border-radius:7px;padding:10px;max-width:100%}button{cursor:pointer;padding:9px 14px;font-weight:550}button:hover{background:#e5efea}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cf8729;outline-offset:2px}.primary,nav button.on{color:white;background:#155750;border-color:#155750}nav{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}nav button{font-size:14px;padding:8px 12px}section{background:white;border:1px solid #d6dfd9;border-radius:13px;padding:24px;margin-bottom:18px}fieldset{margin:0;border:none;padding:0}legend,.strong{font-weight:650}label{display:block}small,.hint{color:#43635e;font-size:14px}.hint{margin:5px 0 10px}.choice{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 15px}.choice label{border-radius:6px;padding:7px 11px;background:#edf3ef;font-size:14px}input[type=checkbox]{accent-color:#155750}textarea{resize:vertical;min-height:74px;width:100%;display:block}.field{padding:18px 0;border-top:1px solid #dbe3de}.meta{display:grid;grid-template-columns:180px 1fr;gap:12px;margin-top:9px}.meta select,.meta input{width:100%;padding:8px}.meta label{font-size:14px}.note{padding:10px 14px;border-left:3px solid #cc832c;background:#fff5e2;font-size:14px}.summary{background:#e3efea;padding:14px 18px;border-radius:9px;margin-bottom:16px}#status{font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.6 system-ui}footer{font-size:14px;margin-top:20px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}@media(max-width:600px){main{padding:22px 12px}h1{font-size:33px}section{padding:15px}.meta{grid-template-columns:1fr}button{font-size:14px}}@media print{nav,.tools,.buttons,footer,#edit{display:none}#review[hidden]{display:block!important}section{border:0}body{background:white}}
 </style>
 <main>
-<div class="eyebrow">SCULTA &nbsp; / &nbsp; PROJECT INTAKE</div>
+<div class="eyebrow">SP MODELLER &nbsp; / &nbsp; PROJECT INTAKE</div>
 <h1>What are we modelling?</h1>
 <p>Start with the decision the model needs to support. Use your own units and name the source of each measurement. Leave unknowns open.</p>
 <div class="tools"><button id="save" class="primary">Save answers (.json)</button><button id="load">Open saved answers</button><input hidden type="file" accept=".json" id="file"><button id="all">Show all questions</button><button id="brief">Review answers</button></div>
@@ -93,7 +93,7 @@ function summary(){
  $('preview').textContent=brief();
 }
 function brief(){
- const lines=['# Sculta project intake',draft.route+' / '+(draft.outputs.join(', ')||'Outputs undecided')];
+ const lines=['# SP Modeller',draft.route+' / '+(draft.outputs.join(', ')||'Outputs undecided')];
  for(const [title,fs] of spec.sections){
   const included=fs.filter(f=>active(f)||item(f[0]).value.trim()||item(f[0]).status!=='Open');
   if(!included.length)continue;
@@ -155,7 +155,7 @@ function render(){
 }
 function review(){$('review').hidden=false;$('move').hidden=true;$('edit').hidden=true;summary();window.scrollTo(0,0)}
 function save(text,ext){
- const a=node('a');a.download='sculta-intake.'+ext;a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+ const a=node('a');a.download='sp-modeller-intake.'+ext;a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
 $('all').onclick=()=>{showAll=!showAll;render()};$('brief').onclick=review;$('back').onclick=render;
 $('save').onclick=()=>{save(JSON.stringify(normalize(),null,2),'json');dirty=false;summary();$('msg').textContent='JSON download requested. Keep the file to resume later.'};

@@ -1,9 +1,9 @@
 ---
-name: sculta-project-intake
+name: sp-modeller
 description: Guide a building designer through a new or revised Sculta project. Use for project intake, interpreting mixed building sources, checking space and clearance requirements, gathering architectural parameters, planning an as-built or remodel, or preparing a staged parametric modelling brief. Handles a guided interview or a single offline form with recommendations.
 ---
 
-# Sculta project intake
+# SP Modeller
 
 Help the designer reach the next useful modelling decision with as little repeated input as possible. A completed intake produces a reviewable brief, not permission to build or certify a structure.
 
